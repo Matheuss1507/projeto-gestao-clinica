@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Histórico Clínico</title></head>
+<body class="bg-base-100 min-h-screen">
+    <div th:insert="~{misc/nav_medico :: menu}"></div>
+    <div class="p-6 max-w-6xl mx-auto">
+        <h2 class="text-2xl font-bold mb-6 text-neutral">Histórico de Pacientes Atendidos</h2>
+        <div class="space-y-4">
+            <div th:each="c : ${consultas}" class="collapse collapse-arrow bg-base-200 border border-base-300 rounded-box shadow-sm">
+                <input type="checkbox" /> 
+                <div class="collapse-title text-base font-medium flex justify-between items-center pr-12">
+                    <span>
+                        <strong class="text-neutral" th:text="${c.paciente.nome}"></strong> 
+                        <span class="text-xs opacity-60 ml-2" th:text="'(Atendido em: ' + ${c.dataHora} + ')'"></span>
+                    </span>
+                    <span class="badge badge-success text-white font-semibold text-xs">Concluído</span>
+                </div>
+                <div class="collapse-content text-sm space-y-2 bg-base-100 p-4 rounded-b-box">
+                    <p><strong>📋 CPF do Paciente:</strong> <span th:text="${c.paciente.cpf}"></span></p>
+                    <div class="divider my-1"></div>
+                    <p><strong>📝 Prontuário Médico (Evolução):</strong></p>
+                    <div class="p-3 bg-base-200 rounded text-base-content" th:text="${c.observacao}"></div>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(consultas)}" class="text-center py-8 text-base-content/50">
+                Você ainda não realizou nenhum atendimento técnico no sistema.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

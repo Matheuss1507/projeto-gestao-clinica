@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="menu">
+	<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet"
+		type="text/css" />
+	<script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+	<div class="navbar bg-blue-600 text-white shadow-md px-6 mb-6">
+		<div class="flex-1">
+			<a href="/" class="btn btn-ghost text-xl font-bold">🏥 Clínica
+				TADS</a>
+		</div>
+		<div class="flex-none">
+			<ul class="menu menu-horizontal px-1 gap-2 font-medium">
+				<li><a class="hover:bg-blue-700 rounded-btn p-2"
+					href="/atendente/pacientes">Pacientes</a></li>
+				<li><a class="hover:bg-blue-700 rounded-btn p-2"
+					href="/atendente/medicos">Médicos</a></li>
+				<li><a class="hover:bg-blue-700 rounded-btn p-2"
+					href="/atendente/medicamentos">Medicamentos</a></li>
+				<li><a
+					class="hover:bg-blue-700 rounded-btn p-2 text-yellow-300 font-bold"
+					href="/atendente/consultas">Agendar Consulta</a></li>
+				<li><a class="btn btn-sm btn-error ml-4 text-white" href="/">Voltar
+						ao Início</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+</html>

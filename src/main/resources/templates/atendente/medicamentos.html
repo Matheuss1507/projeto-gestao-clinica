@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gerenciamento de Medicamentos</title>
+</head>
+<body class="bg-base-100 min-h-screen">
+	<div th:insert="~{misc/nav_atendente :: menu}"></div>
+
+	<div class="p-6 max-w-6xl mx-auto">
+		<div class="flex justify-between items-center mb-6">
+			<h2 class="text-2xl font-bold">Medicamentos em Estoque</h2>
+			<button class="btn btn-primary text-white"
+				onclick="modal_medicamento.showModal()">➕ Novo Medicamento</button>
+		</div>
+
+		<div
+			class="overflow-x-auto shadow-lg rounded-xl border border-base-200">
+			<table class="table table-zebra w-full">
+				<thead class="bg-base-200">
+					<tr>
+						<th>Código</th>
+						<th>Nome</th>
+						<th>Dosagem Padrão</th>
+						<th>Tipo Dosagem</th>
+						<th>Descrição</th>
+						<th class="text-center">Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="med : ${medicamentos}">
+						<td th:text="${med.codigo}"></td>
+						<td class="font-bold" th:text="${med.nome}"></td>
+						<td th:text="${med.dosagem}"></td>
+						<td th:text="${med.tipoDosagem}"></td>
+						<td class="truncate max-w-xs" th:text="${med.descricao}"></td>
+						<td class="text-center"><a
+							th:href="@{/atendente/medicamentos/excluir/{codigo}(codigo=${med.codigo})}"
+							class="btn btn-xs btn-error text-white"
+							onclick="return confirm('Remover este medicamento?')">Excluir</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<dialog id="modal_medicamento" class="modal">
+	<div class="modal-box">
+		<form method="dialog">
+			<button
+				class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+		</form>
+		<h3 class="text-lg font-bold mb-4">Cadastrar Medicamento</h3>
+
+		<form th:action="@{/atendente/medicamentos/salvar}"
+			th:object="${medicamento}" method="POST" class="space-y-4">
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Nome
+						do Medicamento</span></label> <input type="text" th:field="*{nome}"
+					class="input input-bordered w-full" required
+					placeholder="Ex: Paracetamol" />
+			</div>
+			<div class="grid grid-cols-2 gap-4">
+				<div class="form-control">
+					<label class="label"><span class="label-text font-medium">Dosagem</span></label>
+					<input type="number" th:field="*{dosagem}"
+						class="input input-bordered w-full" required placeholder="Ex: 500" />
+				</div>
+				<div class="form-control">
+					<label class="label"><span class="label-text font-medium">Tipo
+							(unidade)</span></label> <input type="text" th:field="*{tipoDosagem}"
+						class="input input-bordered w-full" required
+						placeholder="Ex: mg, ml, Gotas" />
+				</div>
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Descrição</span></label>
+				<textarea th:field="*{descricao}"
+					class="textarea textarea-bordered w-full"
+					placeholder="Indicações terapêuticas..."></textarea>
+			</div>
+			<div class="modal-action">
+				<button type="submit" class="btn btn-primary text-white w-full">Cadastrar</button>
+			</div>
+		</form>
+	</div>
+	</dialog>
+</body>
+</html>
+F

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gerenciamento de Pacientes</title>
+</head>
+<body class="bg-base-100 min-h-screen">
+	<div th:insert="~{misc/nav_atendente :: menu}"></div>
+
+	<div class="p-6 max-w-6xl mx-auto">
+		<div class="flex justify-between items-center mb-6">
+			<h2 class="text-2xl font-bold">Pacientes Cadastrados</h2>
+			<button class="btn btn-primary text-white"
+				onclick="modal_paciente.showModal()">➕ Novo Paciente</button>
+		</div>
+
+		<div
+			class="overflow-x-auto shadow-lg rounded-xl border border-base-200">
+			<table class="table table-zebra w-full">
+				<thead class="bg-base-200">
+					<tr>
+						<th>CPF</th>
+						<th>Nome</th>
+						<th>Endereço</th>
+						<th>Contato</th>
+						<th>Plano de Saúde</th>
+						<th class="text-center">Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="p : ${pacientes}">
+						<td class="font-bold" th:text="${p.cpf}"></td>
+						<td th:text="${p.nome}"></td>
+						<td th:text="${p.endereco}"></td>
+						<td th:text="${p.contato}"></td>
+						<td><span class="badge badge-info text-white font-semibold"
+							th:text="${p.planoSaude}"></span></td>
+						<td class="text-center"><a
+							th:href="@{/atendente/pacientes/excluir/{cpf}(cpf=${p.cpf})}"
+							class="btn btn-xs btn-error text-white"
+							onclick="return confirm('Deseja realmente remover este paciente?')">Excluir</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<dialog id="modal_paciente" class="modal">
+	<div class="modal-box">
+		<form method="dialog">
+			<button
+				class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+		</form>
+		<h3 class="text-lg font-bold mb-4">Cadastrar Novo Paciente</h3>
+
+		<form th:action="@{/atendente/pacientes/salvar}"
+			th:object="${paciente}" method="POST" class="space-y-4">
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">CPF</span></label>
+				<input type="text" th:field="*{cpf}"
+					class="input input-bordered w-full" required
+					placeholder="000.000.000-00" />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Nome
+						Completo</span></label> <input type="text" th:field="*{nome}"
+					class="input input-bordered w-full" required
+					placeholder="Nome do paciente" />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Endereço</span></label>
+				<input type="text" th:field="*{endereco}"
+					class="input input-bordered w-full"
+					placeholder="Rua, Número, Bairro" />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Contato</span></label>
+				<input type="text" th:field="*{contato}"
+					class="input input-bordered w-full" placeholder="(81) 9....-...." />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Plano
+						de Saúde</span></label> <input type="text" th:field="*{planoSaude}"
+					class="input input-bordered w-full"
+					placeholder="SUS, Unimed, Bradesco..." />
+			</div>
+			<div class="modal-action">
+				<button type="submit" class="btn btn-primary text-white w-full">Salvar
+					Paciente</button>
+			</div>
+		</form>
+	</div>
+	</dialog>
+</body>
+</html>

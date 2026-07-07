@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Agendamento de Consultas</title>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet"
+	type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-100 min-h-screen">
+
+	<div th:insert="~{misc/nav_atendente :: menu}"></div>
+
+	<div class="p-6 max-w-6xl mx-auto">
+		<div class="flex justify-between items-center mb-6">
+			<h2 class="text-2xl font-bold">Histórico de Consultas /
+				Agendamentos</h2>
+			<button class="btn btn-warning text-neutral font-bold"
+				onclick="modal_consulta.showModal()">Agendar Nova Consulta
+			</button>
+		</div>
+
+		<div
+			class="overflow-x-auto shadow-lg rounded-xl border border-base-200">
+			<table class="table table-zebra w-full">
+				<thead class="bg-base-200">
+					<tr>
+						<th>Código</th>
+						<th>Data/Hora</th>
+						<th>Paciente</th>
+						<th>Médico (CRM)</th>
+						<th>Data Retorno</th>
+						<th class="text-center">Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="c : ${consultas}">
+						<td th:text="${c.codigo}"></td>
+						<td class="font-bold text-primary" th:text="${c.dataHora}"></td>
+						<td th:text="${c.paciente.nome}"></td>
+						<td th:text="${c.medico.nome} + ' (' + ${c.medico.crm} + ')'"></td>
+						<td
+							th:text="${c.dataHoraVolta != null ? c.dataHoraVolta : 'Não definida'}"></td>
+						<td class="text-center"><a
+							th:href="@{/atendente/consultas/excluir/{codigo}(codigo=${c.codigo})}"
+							class="btn btn-xs btn-error text-white"
+							onclick="return confirm('Cancelar este agendamento?')">Cancelar</a>
+						</td>
+					</tr>
+					<tr th:if="${#lists.isEmpty(consultas)}">
+						<td colspan="6" class="text-center text-base-content/50 py-6">Nenhuma
+							consulta cadastrada no sistema.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<dialog id="modal_consulta" class="modal">
+	<div class="modal-box">
+		<form method="dialog">
+			<button
+				class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+		</form>
+		<h3 class="text-lg font-bold mb-4">Marcar Consulta Médica</h3>
+
+		<form th:action="@{/atendente/consultas/salvar}"
+			th:object="${consulta}" method="POST" class="space-y-4">
+
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Selecione
+						o Paciente</span></label> <select name="pacienteCpf"
+					class="select select-bordered w-full" required>
+					<option value="" disabled selected>Escolha o paciente...</option>
+					<option th:each="p : ${pacientes}" th:value="${p.cpf}"
+						th:text="${p.nome} + ' (' + ${p.cpf} + ')'"></option>
+				</select>
+			</div>
+
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Selecione
+						o Médico</span></label> <select name="medicoCrm"
+					class="select select-bordered w-full" required>
+					<option value="" disabled selected>Escolha o médico
+						profissional...</option>
+					<option th:each="m : ${medicos}" th:value="${m.crm}"
+						th:text="${m.nome} + ' - ' + ${m.especialidade}"></option>
+				</select>
+			</div>
+
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Data
+						e Horário</span></label> <input type="text" th:field="*{dataHora}"
+					class="input input-bordered w-full" required
+					placeholder="Ex: 15/10/2026 às 14:30" />
+			</div>
+
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Observações
+						Iniciais</span></label>
+				<textarea th:field="*{observacao}"
+					class="textarea textarea-bordered w-full"
+					placeholder="Sintomas relatados, urgência..."></textarea>
+			</div>
+
+			<div class="modal-action">
+				<button type="submit"
+					class="btn btn-warning text-neutral font-bold w-full">Confirmar
+					Agendamento</button>
+			</div>
+		</form>
+	</div>
+	</dialog>
+</body>
+</html>

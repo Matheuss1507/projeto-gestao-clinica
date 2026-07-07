@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Consultas Agendadas</title></head>
+<body class="bg-base-100 min-h-screen">
+    <div th:insert="~{misc/nav_medico :: menu}"></div>
+    <div class="p-6 max-w-6xl mx-auto">
+        <h2 class="text-2xl font-bold mb-6 text-neutral">Consultas Aguardando Atendimento</h2>
+        <div class="overflow-x-auto shadow-xl rounded-xl border border-base-200">
+            <table class="table table-zebra w-full">
+                <thead class="bg-base-200">
+                    <tr>
+                        <th>Cód.</th>
+                        <th>Data/Hora</th>
+                        <th>Paciente</th>
+                        <th>Plano de Saúde</th>
+                        <th>Sintomas Iniciais</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${consultas}">
+                        <td th:text="${c.codigo}"></td>
+                        <td class="font-bold text-neutral" th:text="${c.dataHora}"></td>
+                        <td th:text="${c.paciente.nome}"></td>
+                        <td><span class="badge badge-outline" th:text="${c.paciente.planoSaude}"></span></td>
+                        <td class="italic text-sm" th:text="${c.observacao}"></td>
+                        <td class="text-center">
+                            <a th:href="@{/medico/consulta/{id}(id=${c.codigo})}" class="btn btn-sm btn-teal text-white bg-teal-600 hover:bg-teal-700">🩺 Atender Paciente</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(consultas)}">
+                        <td colspan="6" class="text-center py-8 text-base-content/50 font-medium">Nenhuma consulta agendada para hoje! 🎉</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

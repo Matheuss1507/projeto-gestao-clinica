@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Atendimento Médico</title></head>
+<body class="bg-base-200 min-h-screen">
+    <div th:insert="~{misc/nav_medico :: menu}"></div>
+    <div class="p-6 max-w-4xl mx-auto">
+        
+        <div class="card bg-base-100 shadow-md p-6 mb-6 border border-base-300">
+            <h3 class="text-xl font-bold text-primary mb-4">📋 Dados da Consulta e Paciente</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <p><strong>Paciente:</strong> <span th:text="${consulta.paciente.nome}"></span></p>
+                <p><strong>CPF:</strong> <span th:text="${consulta.paciente.cpf}"></span></p>
+                <p><strong>Plano de Saúde:</strong> <span th:text="${consulta.paciente.planoSaude}"></span></p>
+                <p><strong>Data/Hora Marcada:</strong> <span th:text="${consulta.dataHora}"></span></p>
+            </div>
+        </div>
+
+        <form th:action="@{/medico/consulta/salvar}" method="POST" class="space-y-6">
+            <input type="hidden" name="consultaCodigo" th:value="${consulta.codigo}" />
+
+            <div class="card bg-base-100 shadow-md p-6 border border-base-300">
+                <h3 class="text-lg font-bold text-neutral mb-4">📝 Registro de Prontuário</h3>
+                <div class="form-control mb-4">
+                    <label class="label"><span class="label-text font-semibold text-error">Evolução Clínica / Descrição *</span></label>
+                    <textarea name="descricaoProntuario" class="textarea textarea-bordered h-28" required placeholder="Relato detalhado dos sintomas, diagnóstico e conduta médica..."></textarea>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Observações Internas</span></label>
+                    <textarea name="obsProntuario" class="textarea textarea-bordered h-16" placeholder="Notas adicionais..."></textarea>
+                </div>
+            </div>
+
+            <div class="card bg-base-100 shadow-md p-6 border border-base-300">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-neutral">💊 Prescrição Médica (Receituário Opcional)</h3>
+                </div>
+                
+                <div class="form-control mb-4">
+                    <label class="label"><span class="label-text font-medium">Medicamento</span></label>
+                    <select name="medicamentoCodigo" class="select select-bordered w-full">
+                        <option value="">-- Não prescrever nenhum medicamento --</option>
+                        <option th:each="m : ${medicamentos}" th:value="${m.codigo}" th:text="${m.nome} + ' (' + ${m.dosagem} + ' ' + ${m.tipoDosagem} + ')'"></option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-medium">Dosagem por dose</span></label>
+                        <input type="number" name="dosagem" class="input input-bordered w-full" placeholder="Ex: 1"/>
+                    </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-medium">Intervalo (Horas)</span></label>
+                        <input type="number" name="intervalo" class="input input-bordered w-full" placeholder="Ex: 8"/>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Instruções de Uso / Observação</span></label>
+                    <input type="text" name="obsReceita" class="input input-bordered w-full" placeholder="Ex: Tomar após as refeições por 5 dias."/>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="/medico/dashboard" class="btn btn-ghost flex-1">Cancelar</a>
+                <button type="submit" class="btn btn-success text-white flex-1">Finalizar Atendimento e Assinar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

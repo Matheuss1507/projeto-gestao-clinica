@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="menu">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <div class="navbar bg-neutral text-neutral-content shadow-md px-6 mb-6">
+        <div class="flex-1">
+            <span class="text-xl font-bold text-teal-400">⚕️ Portal Médico</span>
+            <span class="ml-4 text-sm opacity-75" th:text="'Dr(a). ' + ${session.loggedMedico.nome}"></span>
+        </div>
+        <div class="flex-none">
+            <ul class="menu menu-horizontal px-1 gap-2 font-medium">
+                <li><a class="hover:bg-neutral-focus rounded-btn p-2" href="/medico/dashboard">Consultas Agendadas</a></li>
+                <li><a class="hover:bg-neutral-focus rounded-btn p-2" href="/medico/historico">Histórico de Atendimentos</a></li>
+                <li><a class="btn btn-sm btn-error text-white ml-4" href="/medico/logout">Sair</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+</html>

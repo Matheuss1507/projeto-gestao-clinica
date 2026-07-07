@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gerenciamento de Médicos</title>
+</head>
+<body class="bg-base-100 min-h-screen">
+	<div th:insert="~{misc/nav_atendente :: menu}"></div>
+
+	<div class="p-6 max-w-6xl mx-auto">
+		<div class="flex justify-between items-center mb-6">
+			<h2 class="text-2xl font-bold">Médicos Cadastrados</h2>
+			<button class="btn btn-primary text-white"
+				onclick="modal_medico.showModal()">➕ Novo Médico</button>
+		</div>
+
+		<div
+			class="overflow-x-auto shadow-lg rounded-xl border border-base-200">
+			<table class="table table-zebra w-full">
+				<thead class="bg-base-200">
+					<tr>
+						<th>CRM</th>
+						<th>Nome</th>
+						<th>Especialidade</th>
+						<th>Contato</th>
+						<th class="text-center">Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="m : ${medicos}">
+						<td class="font-bold" th:text="${m.crm}"></td>
+						<td th:text="${m.nome}"></td>
+						<td><span class="badge badge-outline font-semibold"
+							th:text="${m.especialidade}"></span></td>
+						<td th:text="${m.contato}"></td>
+						<td class="text-center"><a
+							th:href="@{/atendente/medicos/excluir/{crm}(crm=${m.crm})}"
+							class="btn btn-xs btn-error text-white"
+							onclick="return confirm('Deseja realmente remover este médico?')">Excluir</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<dialog id="modal_medico" class="modal">
+	<div class="modal-box">
+		<form method="dialog">
+			<button
+				class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+		</form>
+		<h3 class="text-lg font-bold mb-4">Cadastrar/Editar Médico</h3>
+
+		<form th:action="@{/atendente/medicos/salvar}" th:object="${medico}"
+			method="POST" class="space-y-4">
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">CRM</span></label>
+				<input type="text" th:field="*{crm}"
+					class="input input-bordered w-full" required
+					placeholder="Ex: 12345-PE" />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Nome
+						Completo</span></label> <input type="text" th:field="*{nome}"
+					class="input input-bordered w-full" required
+					placeholder="Dr(a). ..." />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Especialidade</span></label>
+				<input type="text" th:field="*{especialidade}"
+					class="input input-bordered w-full" required
+					placeholder="Ex: Cardiologia" />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Contato</span></label>
+				<input type="text" th:field="*{contato}"
+					class="input input-bordered w-full" placeholder="(81) 9....-...." />
+			</div>
+			<div class="form-control">
+				<label class="label"><span class="label-text font-medium">Senha
+						de Acesso (para o Médico)</span></label> <input type="password"
+					th:field="*{senha}" class="input input-bordered w-full" required
+					placeholder="••••••••" />
+			</div>
+			<div class="modal-action">
+				<button type="submit" class="btn btn-primary text-white w-full">Salvar
+					Médico</button>
+			</div>
+		</form>
+	</div>
+	</dialog>
+</body>
+</html>

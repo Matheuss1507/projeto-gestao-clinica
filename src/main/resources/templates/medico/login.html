@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8"><title>Login Médico</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center p-4">
+    <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl border border-base-300">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h1 class="text-3xl font-bold text-neutral mb-2">Acesso Médico</h1>
+                <p class="text-sm text-base-content/60">Insira seu CRM e senha corporativa.</p>
+            </div>
+            <div th:if="${msg != null}" class="alert alert-error text-xs p-2 mb-4" th:text="${msg}"></div>
+            <form th:action="@{/medico/login}" method="POST" class="space-y-4">
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">CRM</span></label>
+                    <input type="text" name="crm" placeholder="Ex: 12345-PE" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Senha</span></label>
+                    <input type="password" name="senha" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-neutral w-full">Entrar no Sistema</button>
+                    <a href="/" class="btn btn-link text-xs mt-2">Voltar ao início</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

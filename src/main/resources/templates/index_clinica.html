@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Painel de Controle - Hospital</title>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet"
+	type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body
+	class="bg-base-200 min-h-screen flex flex-col items-center justify-center p-4">
+	<div class="max-w-2xl text-center mb-8">
+		<h1 class="text-4xl font-extrabold text-primary mb-2">Sistema de
+			Gestão Clínica</h1>
+		<p class="text-base-content/70">Selecione o seu perfil de acesso
+			para continuar.</p>
+	</div>
+
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-2xl">
+		<div
+			class="card bg-base-100 shadow-xl border border-base-300 hover:shadow-2xl transition">
+			<div class="card-body items-center text-center">
+				<span class="text-5xl">📋</span>
+				<h2 class="card-title text-2xl font-bold mt-4">Atendimento</h2>
+				<p class="text-sm text-base-content/60 my-2">Marque consultas e
+					gerencie os cadastros de pacientes, médicos e medicamentos.</p>
+				<div class="card-actions w-full mt-4">
+					<a href="/atendente/consultas"
+						class="btn btn-primary w-full text-white">Entrar como
+						Atendente</a>
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="card bg-base-100 shadow-xl border border-base-300 hover:shadow-2xl transition">
+			<div class="card-body items-center text-center">
+				<span class="text-5xl">🩺</span>
+				<h2 class="card-title text-2xl font-bold mt-4">Médico</h2>
+				<p class="text-sm text-base-content/60 my-2">Acesse suas
+					consultas agendadas, preencha prontuários eletrônicos e emita
+					receitas.</p>
+				<div class="card-actions w-full mt-4">
+					<a href="/medico/login" class="btn btn-neutral w-full">Entrar
+						como Médico</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
